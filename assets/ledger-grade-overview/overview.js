@@ -22,8 +22,14 @@ function groupTitle(column, subject, courses) {
     if (/^(ielts|雅思)$/i.test(subject)) return '雅思';
     if (/^(toefl|托福)$/i.test(subject)) return '托福';
   }
-  const course = courses.find(item => [item.system, item.board, item.subject].filter(Boolean).join(' ') === subject);
-  return { label: course?.subject || subject, context: course ? [course.system, course.board].filter(Boolean).join(' ') : '' };
+  const exact = courses.find(item => [item.system, item.board, item.subject].filter(Boolean).join(' ') === subject);
+  const matching = courses.filter(item => item.subject === subject);
+  const course = exact || (matching.length === 1 ? matching[0] : null);
+  return {
+    label: course?.subject || subject,
+    context: course ? [course.system, course.board].filter(Boolean).join(' ') : '',
+    identifier: course ? [course.system, course.board, course.subject].filter(Boolean).join(' · ') : subject,
+  };
 }
 
 function gradeGroups(column, student) {
@@ -36,21 +42,22 @@ function gradeGroups(column, student) {
     const label = typeof display === 'string' ? display : display.label;
     const context = typeof display === 'string' ? '' : display.context;
     const key = [label, context].join('|');
-    if (!groups.has(key)) groups.set(key, { key, label, context, records: [], enrolled: false });
+    const identifier = typeof display === 'string' ? display : display.identifier;
+    if (!groups.has(key)) groups.set(key, { key, label, context, identifier, records: [], enrolled: false });
     return groups.get(key);
   }
   for (const entry of rows) {
-    if (!present(entry.subject) || !present(scoreText(entry))) continue;
-    ensureGroup(entry.subject.trim()).records.push(entry);
+    if (!present(entry.subject)) continue;
+    const hasScore = present(scoreText(entry));
+    if (!hasScore && column.category !== 'academic') continue;
+    const group = ensureGroup(entry.subject.trim());
+    if (hasScore) group.records.push(entry);
   }
   if (column.category === 'competition' && present(student.highEndBackground)) {
     const products = student.highEndBackground.split(/[、，,\/\n]+/).map(value => value.trim()).filter(Boolean);
     for (const product of products) ensureGroup(product).enrolled = true;
   }
-  return [...groups.values()].map(group => ({
-    ...group,
-    repeatedLabel: [...groups.values()].some(other => other.key !== group.key && other.label === group.label),
-  }));
+  return [...groups.values()];
 }
 
 function labelFor(column, entry) {
@@ -84,29 +91,31 @@ export function createGradeOverview(React, Drawer) {
   return function GradeOverview({ column, student, legacy, onEvidence }) {
     const [open, setOpen] = React.useState(false);
     const groups = gradeGroups(column, student);
+    const academic = column.category === 'academic';
+    const visibleGroups = academic ? groups : groups.slice(0, 2);
     return h(React.Fragment, null,
       h('button', {
-        type: 'button', className: 'ledger-grade-trigger',
+        type: 'button', className: academic ? 'ledger-grade-trigger is-academic' : 'ledger-grade-trigger',
         onClick: () => setOpen(true), 'aria-expanded': open,
         'aria-label': `${student.studentName} · 查看${column.title}明细`,
       },
-      groups.length ? groups.slice(0, 2).map(group => {
+      visibleGroups.length ? visibleGroups.map(group => {
         const preview = previewRecords(column, group.records);
         return h('span', { className: 'ledger-grade-line', key: group.key },
-          h('strong', { title: [group.context, group.label].filter(Boolean).join(' ') }, group.repeatedLabel && group.context ? `${group.label} · ${group.context.split(' ')[0]}` : group.label),
+          h('strong', { className: 'ledger-grade-identifier' }, academic ? group.identifier : group.label),
           h('span', { className: 'ledger-grade-values' },
             preview.length ? preview.map(entry => h('span', { key: entry.kind },
               h('span', { className: 'ledger-grade-label' }, labelFor(column, entry)),
-              h('b', null, previewScore(column, entry)))) : h('span', { className: 'ledger-grade-label' }, '已报名')));
+              h('b', null, previewScore(column, entry)))) : h('span', { className: 'ledger-grade-label' }, group.enrolled ? '已报名' : '暂无成绩')));
       }) : h('span', { className: 'ledger-grade-label' }, '暂无成绩'),
-      h('span', { className: 'ledger-grade-more' }, groups.length > 2 ? `查看全部 ${groups.length} 项 ›` : '查看明细 ›')),
+      h('span', { className: 'ledger-grade-more' }, groups.length > visibleGroups.length ? `查看全部 ${groups.length} 项 ›` : '查看明细 ›')),
       open && h(Drawer, {
         rootClassName: 'ledger-grade-drawer', title: column.title, open,
         width: 'min(540px, 100vw)', onClose: () => setOpen(false),
       },
       h('div', { className: 'ledger-grade-student' }, h('strong', null, student.studentName), h('span', null, '演示数据')),
       groups.length ? groups.map(group => h('section', { className: 'ledger-grade-group', key: group.key },
-        h('h3', null, group.label, group.context && h('small', null, group.context)),
+        h('h3', null, academic ? group.identifier : group.label),
         group.records.length ? group.records.map((entry, index) => h('div', { className: 'ledger-grade-record', key: index },
           h('div', null, h('span', null, labelFor(column, entry)), h('strong', null, scoreText(entry))),
           h('p', null, [entry.date, entry.detail].filter(Boolean).join(' · ')),

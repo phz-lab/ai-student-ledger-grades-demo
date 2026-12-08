@@ -10,3 +10,12 @@
 .ledger-grade-legacy{padding-top:12px;border-top:1px solid #e8edf2}.ledger-grade-legacy summary{cursor:pointer;margin-bottom:9px}
 
 .ledger-grade-values .ledger-grade-label{flex:none;white-space:nowrap}
+
+.ledger-grade-trigger.is-academic{gap:0;padding-block:3px}
+.is-academic .ledger-grade-line{display:grid;gap:3px;padding:6px 0}
+.is-academic .ledger-grade-line+.ledger-grade-line{border-top:1px solid #e8edf2}
+.is-academic .ledger-grade-identifier{max-width:none;min-width:0;overflow:visible;white-space:normal;overflow-wrap:anywhere;font-weight:650;color:#273548}
+.is-academic .ledger-grade-values{gap:6px 12px}
+.is-academic .ledger-grade-values b{color:#164d9c}
+.is-academic .ledger-grade-more{margin-top:3px}
+.ledger-grade-related{margin-top:8px}
