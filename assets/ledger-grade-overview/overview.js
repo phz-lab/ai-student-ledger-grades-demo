@@ -71,6 +71,14 @@ function previewRecords(column, records) {
   return [records.find(entry => entry.kind === 'actual') || records[0]].filter(Boolean);
 }
 
+function previewScore(column, entry) {
+  if (column.category === 'language' && ![entry.total, entry.grade].some(present)) {
+    const count = Object.values(entry.subscores || {}).filter(present).length;
+    if (count > 1) return `${count} 项单项分`;
+  }
+  return scoreText(entry);
+}
+
 export function createGradeOverview(React, Drawer) {
   const h = React.createElement;
   return function GradeOverview({ column, student, legacy, onEvidence }) {
@@ -89,7 +97,7 @@ export function createGradeOverview(React, Drawer) {
           h('span', { className: 'ledger-grade-values' },
             preview.length ? preview.map(entry => h('span', { key: entry.kind },
               h('span', { className: 'ledger-grade-label' }, labelFor(column, entry)),
-              h('b', null, scoreText(entry)))) : h('span', { className: 'ledger-grade-label' }, '已报名')));
+              h('b', null, previewScore(column, entry)))) : h('span', { className: 'ledger-grade-label' }, '已报名')));
       }) : h('span', { className: 'ledger-grade-label' }, '暂无成绩'),
       h('span', { className: 'ledger-grade-more' }, groups.length > 2 ? `查看全部 ${groups.length} 项 ›` : '查看明细 ›')),
       open && h(Drawer, {

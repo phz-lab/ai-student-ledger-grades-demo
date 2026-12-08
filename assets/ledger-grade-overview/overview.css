@@ -8,3 +8,5 @@
 .ledger-grade-record p{margin:2px 0;color:#586575;font-size:12px}.ledger-grade-record p:empty{display:none}
 .ledger-grade-evidence{border:0;padding:0;background:transparent;color:#1b63d9;font:inherit;font-size:12px;cursor:pointer;text-align:left}
 .ledger-grade-legacy{padding-top:12px;border-top:1px solid #e8edf2}.ledger-grade-legacy summary{cursor:pointer;margin-bottom:9px}
+
+.ledger-grade-values .ledger-grade-label{flex:none;white-space:nowrap}
