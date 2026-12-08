@@ -1,0 +1,10 @@
+.ledger-grade-trigger{display:grid;gap:4px;width:100%;max-width:100%;min-width:0;border:0;border-radius:5px;padding:5px 7px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.ledger-grade-trigger:hover{background:#f0f5fd}.ledger-grade-trigger:focus-visible,.ledger-grade-evidence:focus-visible{outline:2px solid #1b63d9;outline-offset:2px}
+.ledger-grade-line{display:flex;align-items:baseline;gap:7px;min-width:0;font-size:12px}.ledger-grade-line>strong{flex:0 1 auto;min-width:37px;max-width:105px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ledger-grade-values{display:flex;flex:1;gap:3px 6px;flex-wrap:wrap;min-width:0}.ledger-grade-values>span{display:inline-flex;align-items:baseline;gap:3px;min-width:0;max-width:100%;overflow-wrap:anywhere}.ledger-grade-values b{font-weight:600}.ledger-grade-label{color:#586575}.ledger-grade-more{font-size:12px;color:#1d56a3}
+.ledger-grade-student{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:12px}.ledger-grade-student>span,.ledger-grade-group small{font-size:12px;color:#586575}
+.ledger-grade-group{border-top:1px solid #e8edf2;padding:13px 0}.ledger-grade-group h3{margin:0 0 5px;font-size:15px}.ledger-grade-group small{margin-left:8px;font-weight:400}
+.ledger-grade-record{padding:5px 0}.ledger-grade-record>div{display:flex;justify-content:space-between;gap:12px}.ledger-grade-record>div strong{text-align:right;overflow-wrap:anywhere}
+.ledger-grade-record p{margin:2px 0;color:#586575;font-size:12px}.ledger-grade-record p:empty{display:none}
+.ledger-grade-evidence{border:0;padding:0;background:transparent;color:#1b63d9;font:inherit;font-size:12px;cursor:pointer;text-align:left}
+.ledger-grade-legacy{padding-top:12px;border-top:1px solid #e8edf2}.ledger-grade-legacy summary{cursor:pointer;margin-bottom:9px}
