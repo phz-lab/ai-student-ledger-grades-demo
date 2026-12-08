@@ -11,11 +11,12 @@
 
 .ledger-grade-values .ledger-grade-label{flex:none;white-space:nowrap}
 
-.ledger-grade-trigger.is-academic{gap:0;padding-block:3px}
-.is-academic .ledger-grade-line{display:grid;gap:3px;padding:6px 0}
-.is-academic .ledger-grade-line+.ledger-grade-line{border-top:1px solid #e8edf2}
-.is-academic .ledger-grade-identifier{max-width:none;min-width:0;overflow:visible;white-space:normal;overflow-wrap:anywhere;font-weight:650;color:#273548}
-.is-academic .ledger-grade-values{gap:6px 12px}
+.ledger-grade-trigger.is-academic{gap:5px;padding-block:4px}
+.ledger-academic-section{display:block;padding:4px 0}
+.ledger-academic-section+.ledger-academic-section{border-top:1px solid #e8edf2}
+.ledger-academic-heading{display:block;color:#586575;font-size:12px;font-weight:550;margin-bottom:3px}
+.is-academic .ledger-grade-line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:baseline;padding:2px 0}
+.is-academic .ledger-grade-identifier{max-width:none;min-width:0;overflow:visible;white-space:normal;overflow-wrap:anywhere;font-weight:600;color:#273548}
+.is-academic .ledger-grade-values{justify-content:flex-end;text-align:right}
 .is-academic .ledger-grade-values b{color:#164d9c}
-.is-academic .ledger-grade-more{margin-top:3px}
 .ledger-grade-related{margin-top:8px}
