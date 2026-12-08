@@ -102,7 +102,7 @@ export function createGradeOverview(React, Drawer) {
         group.records.length ? group.records.map((entry, index) => h('div', { className: 'ledger-grade-record', key: index },
           h('div', null, h('span', null, labelFor(column, entry)), h('strong', null, scoreText(entry))),
           h('p', null, [entry.date, entry.detail].filter(Boolean).join(' · ')),
-          entry.evidence && h('button', { type: 'button', className: 'ledger-grade-evidence', onClick: () => onEvidence(entry) }, entry.evidence.title),
+          entry.evidence && h('button', { type: 'button', className: 'ledger-grade-evidence', onClick: () => onEvidence({ ...entry, grade: scoreText(entry) }) }, entry.evidence.title),
         )) : h('p', { className: 'ledger-grade-label' }, group.enrolled ? '已报名 · 暂无成绩' : '暂无成绩')))
         : h('p', { className: 'ledger-grade-label' }, '暂无已记录的成绩。'),
       legacy && h('details', { className: 'ledger-grade-legacy' }, h('summary', null, '现有成绩记录与操作'), legacy()),
